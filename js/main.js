@@ -227,11 +227,22 @@ function initProjectFilter() {
 }
 
 /* ==========================================================================
-   CONTACT FORM — builds a real mailto link
+   CONTACT FORM — opens the visitor's email app with the message ready
+
+   The message, the sender name and the sender email all go into the email.
+   The visitor only has to press Send.
    ========================================================================== */
+const CONTACT_EMAIL = 'ukashakhan7198@gmail.com';
+
 function buildMailtoUrl({ name, email, subject, message }) {
   const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-  return `mailto:ukashakhan7198@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function setFeedback(feedback, text, type) {
+  feedback.className = `form-feedback ${type}`;
+  feedback.textContent = text;
+  feedback.style.display = 'block';
 }
 
 function initContactForm() {
@@ -251,23 +262,28 @@ function initContactForm() {
     feedback.className = 'form-feedback';
 
     if (!name || !email || !subject || !message) {
-      feedback.textContent = 'Please fill out all fields before sending.';
-      feedback.classList.add('error');
-      feedback.style.display = 'block';
+      setFeedback(feedback, 'Please fill out all fields before sending.', 'error');
       return;
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailPattern.test(email)) {
-      feedback.textContent = 'Please provide a valid email address.';
-      feedback.classList.add('error');
-      feedback.style.display = 'block';
+      setFeedback(feedback, 'Please provide a valid email address.', 'error');
       return;
     }
 
-    window.location.href = buildMailtoUrl({ name, email, subject, message });
+    const mailtoUrl = buildMailtoUrl({ name, email, subject, message });
 
-    feedback.textContent = 'Your email app will open with this message ready to send.';
-    feedback.classList.add('success');
+    window.location.href = mailtoUrl;
+
+    setFeedback(
+      feedback,
+      'Your email app will open with this message ready. Please press Send there.',
+      'success'
+    );
+    feedback.insertAdjacentHTML(
+      'beforeend',
+      ` If nothing opened, <a href="${mailtoUrl}">open your email app here</a>.`
+    );
   });
 }

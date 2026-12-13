@@ -1734,6 +1734,17 @@ section {
   text-align: center;
 }
 
+.form-feedback a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#contact button[type="submit"]:disabled {
+  opacity: 0.62;
+  cursor: progress;
+}
+
 .form-feedback.success {
   display: block;
   background: rgba(16, 185, 129, 0.1);

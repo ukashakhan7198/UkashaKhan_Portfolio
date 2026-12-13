@@ -672,21 +672,20 @@
       <form class="contact-form contact-form-panel reveal-up" id="portfolio-contact-form">
         <div class="form-group">
           <label for="form-name">Full Name</label>
-          <input type="text" id="form-name" placeholder="Your name" required>
+          <input type="text" id="form-name" name="name" placeholder="Your name" autocomplete="name" required>
         </div>
         <div class="form-group">
           <label for="form-email">Email Address</label>
-          <input type="email" id="form-email" placeholder="you@example.com" required>
+          <input type="email" id="form-email" name="email" placeholder="you@example.com" autocomplete="email" required>
         </div>
         <div class="form-group">
           <label for="form-subject">Subject</label>
-          <input type="text" id="form-subject" placeholder="Project inquiry" required>
+          <input type="text" id="form-subject" name="subject" placeholder="Project inquiry" required>
         </div>
         <div class="form-group">
           <label for="form-message">Message</label>
-          <textarea id="form-message" placeholder="Describe your project requirements here..." required></textarea>
+          <textarea id="form-message" name="message" placeholder="Describe your project requirements here..." required></textarea>
         </div>
-
         <div class="form-feedback" id="contact-form-feedback" role="status" aria-live="polite"></div>
 
         <button type="submit" class="btn-primary">Send Message <span aria-hidden="true">&#8594;</span></button>
