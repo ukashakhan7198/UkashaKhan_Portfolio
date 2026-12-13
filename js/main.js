@@ -253,6 +253,7 @@ function initContactForm() {
     if (!name || !email || !subject || !message) {
       feedback.textContent = 'Please fill out all fields before sending.';
       feedback.classList.add('error');
+      feedback.style.display = 'block';
       return;
     }
 
@@ -260,6 +261,7 @@ function initContactForm() {
     if (!emailPattern.test(email)) {
       feedback.textContent = 'Please provide a valid email address.';
       feedback.classList.add('error');
+      feedback.style.display = 'block';
       return;
     }
 
