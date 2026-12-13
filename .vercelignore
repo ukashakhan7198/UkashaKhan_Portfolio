@@ -1,0 +1,16 @@
+# The live site is plain HTML/CSS/JS at the repo root.
+# These folders stay in git but are not uploaded or served.
+node_modules
+.next
+backup
+screenshots
+app
+components
+lib
+next.config.mjs
+tsconfig.json
+package.json
+package-lock.json
+next-env.d.ts
+*.tsbuildinfo
+.vercel
