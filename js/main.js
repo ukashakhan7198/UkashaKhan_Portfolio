@@ -1,108 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
-  initPreloader();
-  initCustomCursor();
-  initBackgroundParallax();
   initNavbarScroll();
   initMobileMenu();
-  initTypingEffect();
   initScrollReveal();
   initStatsCounter();
-  initSkillsProgress();
   initProjectFilter();
-  initTestimonialSlider();
   initContactForm();
 });
-
-/* ==========================================================================
-   PRELOADER
-   ========================================================================== */
-function initPreloader() {
-  const preloader = document.getElementById('preloader');
-  const progressBar = document.querySelector('.loader-progress');
-  
-  if (!preloader) return;
-
-  let progress = 0;
-  const interval = setInterval(() => {
-    progress += Math.floor(Math.random() * 15) + 5;
-    if (progress >= 100) {
-      progress = 100;
-      clearInterval(interval);
-      setTimeout(() => {
-        preloader.style.opacity = 0;
-        preloader.style.visibility = 'hidden';
-      }, 300);
-    }
-    progressBar.style.width = `${progress}%`;
-  }, 80);
-}
-
-/* ==========================================================================
-   CUSTOM CURSOR TRACKING
-   ========================================================================== */
-function initCustomCursor() {
-  const cursor = document.getElementById('custom-cursor');
-  const cursorGlow = document.getElementById('custom-cursor-glow');
-
-  if (!cursor || !cursorGlow) return;
-
-  // Track mouse coordinates
-  let mouseX = 0, mouseY = 0;
-  let cursorX = 0, cursorY = 0;
-  let glowX = 0, glowY = 0;
-
-  document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    
-    // Direct position for the primary dot
-    cursor.style.left = `${mouseX}px`;
-    cursor.style.top = `${mouseY}px`;
-  });
-
-  // Smooth lerp (easing) for the glow ring
-  function animateGlow() {
-    const ease = 0.15;
-    glowX += (mouseX - glowX) * ease;
-    glowY += (mouseY - glowY) * ease;
-    
-    cursorGlow.style.left = `${glowX}px`;
-    cursorGlow.style.top = `${glowY}px`;
-    
-    requestAnimationFrame(animateGlow);
-  }
-  animateGlow();
-
-  // Highlight classes on hover
-  const hoverables = document.querySelectorAll('a, button, .filter-tab, .timeline-dot, input, textarea, .social-link');
-  hoverables.forEach(item => {
-    item.addEventListener('mouseenter', () => {
-      document.body.classList.add('hovering');
-    });
-    item.addEventListener('mouseleave', () => {
-      document.body.classList.remove('hovering');
-    });
-  });
-}
-
-/* ==========================================================================
-   AMBIENT BACKGROUND MOUSE PARALLAX
-   ========================================================================== */
-function initBackgroundParallax() {
-  const blobs = document.querySelectorAll('.blob');
-  
-  if (blobs.length === 0 || window.matchMedia('(max-width: 1024px)').matches) return;
-
-  document.addEventListener('mousemove', (e) => {
-    const x = e.clientX / window.innerWidth - 0.5;
-    const y = e.clientY / window.innerHeight - 0.5;
-
-    blobs.forEach((blob, idx) => {
-      const speed = (idx + 1) * 30; // Shifting amounts
-      blob.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
-    });
-  });
-}
 
 /* ==========================================================================
    NAVBAR & SCROLL PROGRESS
@@ -110,41 +13,47 @@ function initBackgroundParallax() {
 function initNavbarScroll() {
   const header = document.querySelector('header');
   const progressBar = document.getElementById('scroll-progress-bar');
-  const sections = document.querySelectorAll('section, #home');
+  const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('nav a, .nav-mobile a');
 
-  window.addEventListener('scroll', () => {
-    // 1. Sticky Navbar styling
+  const onScroll = () => {
+    // 1. Sticky navbar styling
     if (window.scrollY > 50) {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
     }
 
-    // 2. Scroll Progress bar
+    // 2. Scroll progress bar
     const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-    if (scrollHeight > 0) {
-      const scrolledPercentage = (window.scrollY / scrollHeight) * 100;
-      progressBar.style.width = `${scrolledPercentage}%`;
+    if (progressBar && scrollHeight > 0) {
+      progressBar.style.width = `${(window.scrollY / scrollHeight) * 100}%`;
     }
 
-    // 3. Navigation Links Active Highlight on scroll
+    // 3. Active navigation link
     let currentId = '';
     sections.forEach(section => {
-      const sectionTop = section.offsetTop - 120;
-      const sectionHeight = section.offsetHeight;
-      if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
-        currentId = section.getAttribute('id');
+      const sectionTop = section.offsetTop - 140;
+      if (window.scrollY >= sectionTop && window.scrollY < sectionTop + section.offsetHeight) {
+        currentId = section.id;
       }
     });
 
     navLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${currentId}`) {
-        link.classList.add('active');
+      const isActive = link.getAttribute('href') === `#${currentId}`;
+      link.classList.toggle('active', isActive);
+      if (link.closest('nav')) {
+        if (isActive) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
       }
     });
-  });
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 }
 
 /* ==========================================================================
@@ -153,65 +62,57 @@ function initNavbarScroll() {
 function initMobileMenu() {
   const burger = document.querySelector('.burger-menu');
   const menu = document.querySelector('.nav-mobile');
-  const links = document.querySelectorAll('.nav-mobile a');
+  const links = menu ? Array.from(menu.querySelectorAll('a')) : [];
 
   if (!burger || !menu) return;
 
+  menu.inert = true;
+
+  function setMenu(open) {
+    burger.classList.toggle('open', open);
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.setAttribute('aria-hidden', String(!open));
+    menu.inert = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+
+    if (open && links.length) {
+      links[0].focus();
+    }
+  }
+
   burger.addEventListener('click', () => {
-    burger.classList.toggle('open');
-    menu.classList.toggle('open');
-    // Lock body scroll
-    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+    setMenu(!menu.classList.contains('open'));
   });
 
   links.forEach(link => {
-    link.addEventListener('click', () => {
-      burger.classList.remove('open');
-      menu.classList.remove('open');
-      document.body.style.overflow = '';
-    });
+    link.addEventListener('click', () => setMenu(false));
   });
-}
 
-/* ==========================================================================
-   HERO TYPING CAROUSEL EFFECT
-   ========================================================================== */
-function initTypingEffect() {
-  const textElement = document.getElementById('typing-text');
-  if (!textElement) return;
+  document.addEventListener('keydown', (event) => {
+    if (!menu.classList.contains('open')) return;
 
-  const words = JSON.parse(textElement.getAttribute('data-words'));
-  let wordIdx = 0;
-  let charIdx = 0;
-  let isDeleting = false;
-  let typingSpeed = 100;
-
-  function type() {
-    const currentWord = words[wordIdx];
-    
-    if (isDeleting) {
-      textElement.textContent = currentWord.substring(0, charIdx - 1);
-      charIdx--;
-      typingSpeed = 50; // Deletes faster
-    } else {
-      textElement.textContent = currentWord.substring(0, charIdx + 1);
-      charIdx++;
-      typingSpeed = 150; // Standard typing speed
+    if (event.key === 'Escape') {
+      setMenu(false);
+      burger.focus();
+      return;
     }
 
-    if (!isDeleting && charIdx === currentWord.length) {
-      isDeleting = true;
-      typingSpeed = 1800; // Pause at end of word
-    } else if (isDeleting && charIdx === 0) {
-      isDeleting = false;
-      wordIdx = (wordIdx + 1) % words.length;
-      typingSpeed = 500; // Pause before typing next word
+    // Keep Tab inside the open drawer.
+    if (event.key === 'Tab' && links.length) {
+      const first = links[0];
+      const last = links[links.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
-
-    setTimeout(type, typingSpeed);
-  }
-
-  type();
+  });
 }
 
 /* ==========================================================================
@@ -219,12 +120,16 @@ function initTypingEffect() {
    ========================================================================== */
 function initScrollReveal() {
   const revealElements = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-scale');
-  
+
+  if (!('IntersectionObserver' in window)) {
+    revealElements.forEach(el => el.classList.add('revealed'));
+    return;
+  }
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('revealed');
-        // Optionally stop observing once revealed
         observer.unobserve(entry.target);
       }
     });
@@ -240,26 +145,30 @@ function initScrollReveal() {
    STATS ANIMATED COUNTER
    ========================================================================== */
 function initStatsCounter() {
-  const stats = document.querySelectorAll('.stat-number');
-  
+  const stats = document.querySelectorAll('.fact-number');
+  if (stats.length === 0) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const countUp = (element) => {
-    const target = parseFloat(element.getAttribute('data-target'));
-    const speed = 60; // speed divider
-    let current = 0;
-    const isFloat = element.getAttribute('data-type') === 'float';
+    const target = parseFloat(element.getAttribute('data-count'));
+    if (!Number.isFinite(target)) return;
 
-    const updateValue = () => {
-      const increment = target / speed;
-      current += increment;
+    if (reduceMotion) {
+      element.textContent = String(target);
+      return;
+    }
 
-      if (current >= target) {
-        element.textContent = isFloat ? target.toFixed(1) : Math.ceil(target);
-      } else {
-        element.textContent = isFloat ? current.toFixed(1) : Math.ceil(current);
-        requestAnimationFrame(updateValue);
-      }
+    const duration = 900;
+    const start = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      element.textContent = String(Math.round(target * progress));
+      if (progress < 1) requestAnimationFrame(step);
     };
-    updateValue();
+
+    requestAnimationFrame(step);
   };
 
   const observer = new IntersectionObserver((entries) => {
@@ -269,148 +178,70 @@ function initStatsCounter() {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.8 });
+  }, { threshold: 0.4 });
 
-  stats.forEach(stat => observer.observe(stat));
+  stats.forEach(stat => {
+    // Keep the real number in the HTML. Only start from 0 when the value is
+    // safely below the fold, so a fast scroll never leaves a wrong number.
+    if (reduceMotion) return;
+    if (stat.getBoundingClientRect().top > window.innerHeight) {
+      stat.textContent = '0';
+      observer.observe(stat);
+    }
+  });
 }
 
 /* ==========================================================================
-   SKILLS DYNAMIC PROGRESS TRIGGERS
-   ========================================================================== */
-function initSkillsProgress() {
-  const progressBars = document.querySelectorAll('.skill-bar-fill');
-  
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const percent = entry.target.getAttribute('data-percent');
-        entry.target.style.width = percent;
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  progressBars.forEach(bar => observer.observe(bar));
-}
-
-/* ==========================================================================
-   PROJECTS CATEGORY FILTER ENGINE
+   PROJECTS CATEGORY FILTER
    ========================================================================== */
 function initProjectFilter() {
   const tabs = document.querySelectorAll('.filter-tab');
-  const cards = document.querySelectorAll('.project-card');
-  const grid = document.querySelector('.projects-grid');
+  const cards = document.querySelectorAll('.project-row');
+  const grid = document.querySelector('.projects-list');
 
-  if (tabs.length === 0 || cards.length === 0) return;
+  if (tabs.length === 0 || cards.length === 0 || !grid) return;
+
+  const apply = (filter) => {
+    cards.forEach(card => {
+      const match = filter === 'all' || card.getAttribute('data-category') === filter;
+      card.classList.toggle('hide', !match);
+    });
+  };
+
+  const setPressed = (activeTab) => {
+    tabs.forEach(tab => {
+      const isActive = tab === activeTab;
+      tab.classList.toggle('active', isActive);
+      tab.setAttribute('aria-pressed', String(isActive));
+    });
+  };
 
   tabs.forEach(tab => {
+    tab.setAttribute('aria-pressed', String(tab.classList.contains('active')));
+
     tab.addEventListener('click', () => {
-      // Set active state on tab
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-
-      const filter = tab.getAttribute('data-filter');
-
-      // Grid opacity shift for smooth transition
-      grid.style.opacity = '0';
-
-      setTimeout(() => {
-        cards.forEach(card => {
-          const category = card.getAttribute('data-category');
-          if (filter === 'all' || category === filter) {
-            card.classList.remove('hide');
-          } else {
-            card.classList.add('hide');
-          }
-        });
-        grid.style.opacity = '1';
-        
-        // Re-run scroll reveal to trigger items in new positions
-        initScrollReveal();
-      }, 250);
+      setPressed(tab);
+      apply(tab.getAttribute('data-filter'));
     });
   });
 }
 
 /* ==========================================================================
-   TESTIMONIALS SLIDER
+   CONTACT FORM — builds a real mailto link
    ========================================================================== */
-function initTestimonialSlider() {
-  const wrapper = document.querySelector('.slider-wrapper');
-  const slides = document.querySelectorAll('.slide');
-  const dots = document.querySelectorAll('.slider-dot');
-  const arrowPrev = document.querySelector('.arrow-prev');
-  const arrowNext = document.querySelector('.arrow-next');
-
-  if (!wrapper || slides.length === 0) return;
-
-  let currentIdx = 0;
-  let autoplayInterval;
-
-  function updateSlider() {
-    wrapper.style.transform = `translateX(-${currentIdx * 100}%)`;
-    dots.forEach((dot, index) => {
-      dot.classList.toggle('active', index === currentIdx);
-    });
-  }
-
-  function nextSlide() {
-    currentIdx = (currentIdx + 1) % slides.length;
-    updateSlider();
-  }
-
-  function prevSlide() {
-    currentIdx = (currentIdx - 1 + slides.length) % slides.length;
-    updateSlider();
-  }
-
-  // Event Listeners
-  if (arrowNext) {
-    arrowNext.addEventListener('click', () => {
-      nextSlide();
-      resetAutoplay();
-    });
-  }
-
-  if (arrowPrev) {
-    arrowPrev.addEventListener('click', () => {
-      prevSlide();
-      resetAutoplay();
-    });
-  }
-
-  dots.forEach(dot => {
-    dot.addEventListener('click', () => {
-      currentIdx = parseInt(dot.getAttribute('data-slide-index'));
-      updateSlider();
-      resetAutoplay();
-    });
-  });
-
-  // Autoplay functionality
-  function startAutoplay() {
-    autoplayInterval = setInterval(nextSlide, 5000);
-  }
-
-  function resetAutoplay() {
-    clearInterval(autoplayInterval);
-    startAutoplay();
-  }
-
-  startAutoplay();
+function buildMailtoUrl({ name, email, subject, message }) {
+  const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+  return `mailto:ukashakhan7198@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-/* ==========================================================================
-   CONTACT FORM INTEGRATION & VALIDATION
-   ========================================================================== */
 function initContactForm() {
   const form = document.getElementById('portfolio-contact-form');
   const feedback = document.getElementById('contact-form-feedback');
 
   if (!form || !feedback) return;
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
 
     const name = document.getElementById('form-name').value.trim();
     const email = document.getElementById('form-email').value.trim();
@@ -418,7 +249,6 @@ function initContactForm() {
     const message = document.getElementById('form-message').value.trim();
 
     feedback.className = 'form-feedback';
-    feedback.style.display = 'none';
 
     if (!name || !email || !subject || !message) {
       feedback.textContent = 'Please fill out all fields before sending.';
@@ -426,7 +256,6 @@ function initContactForm() {
       return;
     }
 
-    // Basic email regex
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailPattern.test(email)) {
       feedback.textContent = 'Please provide a valid email address.';
@@ -434,18 +263,9 @@ function initContactForm() {
       return;
     }
 
-    // Mock successful submit
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const originalText = submitBtn.textContent;
-    submitBtn.textContent = 'Sending Message...';
-    submitBtn.disabled = true;
+    window.location.href = buildMailtoUrl({ name, email, subject, message });
 
-    setTimeout(() => {
-      submitBtn.textContent = originalText;
-      submitBtn.disabled = false;
-      feedback.textContent = 'Thank you, Ukasha! Your message has been sent successfully. I will get back to you shortly.';
-      feedback.classList.add('success');
-      form.reset();
-    }, 1500);
+    feedback.textContent = 'Your email app will open with this message ready to send.';
+    feedback.classList.add('success');
   });
 }

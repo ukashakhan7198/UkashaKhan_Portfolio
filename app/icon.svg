@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ukasha Khan">
+  <rect width="64" height="64" rx="16" fill="#382920" />
+  <path d="M19 17v18a13 13 0 0 0 26 0V17h-7v18a6 6 0 0 1-12 0V17z" fill="#FAF6EF" />
+  <circle cx="47" cy="18" r="4" fill="#C58F7B" />
+</svg>

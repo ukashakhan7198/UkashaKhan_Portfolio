@@ -4,36 +4,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#281D1C">
   <title>Ukasha Khan | Full Stack PHP Laravel & Next.js Developer</title>
 
   <!-- SEO Meta Tags -->
   <meta name="description"
-    content="Ukasha Khan is a premium Full Stack PHP Laravel and Next.js Developer with 3+ years of experience building scalable web applications, REST APIs, admin dashboards, and custom websites.">
+    content="Ukasha Khan is a Full Stack PHP Laravel and Next.js developer with 3+ years of experience building web apps, REST APIs and admin dashboards.">
   <meta name="keywords"
     content="Ukasha Khan, Laravel Developer, PHP Developer, Next.js Developer, Web Developer Karachi, Full Stack Developer, REST APIs, Database Design, Responsive Design">
   <meta name="author" content="Ukasha Khan">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ukashakhan7198.github.io/Ukashakhan-protfolioWebsite/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ukashakhan7198.github.io/Ukashakhan-protfolioWebsite">
+  <meta property="og:site_name" content="Ukasha Khan">
+  <meta property="og:url" content="https://ukashakhan7198.github.io/Ukashakhan-protfolioWebsite/">
   <meta property="og:title" content="Ukasha Khan | Full Stack Laravel & Next.js Developer">
   <meta property="og:description"
     content="3+ years of experience crafting modern, secure, and blazing-fast web applications using Laravel, Next.js, and MySQL.">
-  <meta property="og:image" content="assets/ukasha_profile.png">
+  <meta property="og:image"
+    content="https://ukashakhan7198.github.io/Ukashakhan-protfolioWebsite/assets/ukasha_profile.jpg">
+  <meta property="og:image:alt" content="Portrait of Ukasha Khan">
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://ukashakhan7198.github.io/Ukashakhan-protfolioWebsite">
   <meta property="twitter:title" content="Ukasha Khan | Full Stack Laravel & Next.js Developer">
   <meta property="twitter:description"
     content="3+ years of experience crafting modern, secure, and blazing-fast web applications using Laravel, Next.js, and MySQL.">
-  <meta property="twitter:image" content="assets/ukasha_profile.png">
+  <meta property="twitter:image"
+    content="https://ukashakhan7198.github.io/Ukashakhan-protfolioWebsite/assets/ukasha_profile.jpg">
+  <meta property="twitter:image:alt" content="Portrait of Ukasha Khan">
 
   <!-- Google Fonts (Space Grotesk + Plus Jakarta Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
   <!-- Main Styles -->
@@ -42,32 +50,16 @@
 
 <body>
 
-  <!-- ==========================================================================
-       PRELOADER & TOP DECORATIONS
-       ========================================================================== */ -->
-  <div id="preloader">
-    <div class="preloader-content">
-      <div class="loader-logo">UKASHA KHAN<span>.</span></div>
-      <div class="loader-bar">
-        <div class="loader-progress"></div>
-      </div>
-    </div>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <div id="intro" aria-hidden="true">
+    <span class="intro-name">Ukasha Khan</span>
+    <span class="intro-rule" aria-hidden="true"></span>
   </div>
 
+  <!-- Top decorations -->
   <div class="scroll-progress-container">
     <div id="scroll-progress-bar"></div>
-  </div>
-
-  <!-- Custom Cursor Glow (Desktop Only) -->
-  <div class="custom-cursor" id="custom-cursor"></div>
-  <div class="custom-cursor-glow" id="custom-cursor-glow"></div>
-
-  <!-- Ambient Dynamic Background Blobs -->
-  <div class="bg-grid"></div>
-  <div class="bg-blobs">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
   </div>
 
   <!-- ==========================================================================
@@ -77,860 +69,655 @@
     <div class="nav-container">
       <a href="#home" class="logo">UKASHA KHAN<span></span></a>
 
-      <nav>
+      <nav aria-label="Main">
         <a href="#home" class="active">Home</a>
         <a href="#about">About</a>
-        <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
         <a href="#services">Services</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
-        <a href="#contact" class="btn-primary contact-btn">Let's Talk</a>
+        <a href="#contact" class="contact-btn">Let's Talk <span aria-hidden="true">&#8594;</span></a>
       </nav>
 
-      <div class="burger-menu" aria-label="Toggle Menu">
+      <button class="burger-menu" id="menu-toggle" type="button" aria-label="Open menu"
+        aria-expanded="false" aria-controls="mobile-menu">
         <span></span>
         <span></span>
         <span></span>
-      </div>
+      </button>
     </div>
   </header>
 
   <!-- Mobile Menu Drawer -->
-  <div class="nav-mobile">
+  <div class="nav-mobile" id="mobile-menu" aria-hidden="true">
     <a href="#home">Home</a>
     <a href="#about">About</a>
-    <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
     <a href="#services">Services</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
   </div>
 
   <!-- ==========================================================================
        HERO SECTION
        ========================================================================== */ -->
+
+  <main id="main" tabindex="-1">
+
   <section id="home">
     <div class="hero-container">
-      <div class="hero-content reveal-left">
-        <div class="badge-intro">
-          <span></span>Available for Freelance & Full-time Roles
+      <div class="hero-content">
+        <div class="hero-meta hero-anim">
+          <span>Portfolio — 2026</span>
+          <span class="hero-meta-rule" aria-hidden="true"></span>
+          <span>Karachi, Pakistan</span>
         </div>
-        <h1 class="hero-title">
-          Building Powerful Web Applications with <br>
-          <span class="gradient-text" id="typing-text"
-            data-words='["Laravel & Next.js", "Scalable APIs", "Modern PHP", "Clean Architecture"]'>Laravel &
-            Next.js</span>
+
+        <h1 class="hero-title hero-anim">
+          <span class="hero-title-line">Hello, I'm</span>
+          <span class="hero-title-line hero-title-name">Ukasha Khan.</span>
         </h1>
-        <p class="hero-subtitle">
-          I am Ukasha Khan, a Full Stack PHP Laravel Developer with 3+ years of experience building scalable web
-          applications, modern websites, REST APIs, dashboards, and business solutions.
+
+        <div class="hero-rule hero-anim" aria-hidden="true"></div>
+
+        <p class="hero-role hero-anim">Software Developer</p>
+        <p class="hero-specialization hero-anim">Full-Stack Web &amp; Mobile App Developer</p>
+
+        <p class="hero-subtitle hero-anim">
+          I build responsive web applications, scalable backend systems, REST APIs, and cross-platform mobile
+          applications using modern technologies.
         </p>
 
-        <div class="hero-cta">
-          <a href="#projects" class="btn-primary">View Projects <i data-lucide="arrow-right"></i></a>
-          <a href="#contact" class="btn-secondary">Download CV <i data-lucide="download"></i></a>
+        <div class="hero-cta hero-anim">
+          <a href="#projects" class="btn-primary">View My Work <span aria-hidden="true">&#8594;</span></a>
+          <a href="#contact" class="text-link">Let's Talk <span aria-hidden="true">&#8594;</span></a>
         </div>
 
-        <div class="hero-tech">
-          <p class="hero-tech-label">Core Tech Stack</p>
-          <div class="hero-badges">
-            <span class="tech-badge">Laravel</span>
-            <span class="tech-badge">PHP</span>
-            <span class="tech-badge">Next.js</span>
-            <span class="tech-badge">JavaScript</span>
-            <span class="tech-badge">MySQL</span>
-            <span class="tech-badge">Tailwind CSS</span>
-            <span class="tech-badge">Bootstrap</span>
-            <span class="tech-badge">Git & GitHub</span>
-          </div>
+        <p class="hero-availability hero-anim">
+          <span class="hero-dot" aria-hidden="true"></span>
+          Available for Freelance &amp; Full-Time Opportunities
+        </p>
+
+        <div class="hero-stack hero-anim">
+          <span class="hero-stack-label">Core Stack</span>
+          <p>Laravel · PHP · Next.js · JavaScript · MySQL · Tailwind CSS · Bootstrap · Git &amp; GitHub</p>
         </div>
       </div>
 
-      <div class="hero-visual reveal-right">
-        <div class="profile-card-container">
-          <div class="profile-card-glow"></div>
-          <div class="profile-card">
-            <img src="assets/ukasha_profile.jpg" alt="Ukasha Khan - Full Stack Developer">
-            <div class="profile-details">
-              <p class="profile-name">Ukasha Khan</p>
-              <p class="profile-tag">Full Stack Developer</p>
-            </div>
-          </div>
-
-          <!-- Floating Widget 1 -->
-          <div class="floating-widget widget-1">
-            <div class="widget-icon"><i data-lucide="code-2"></i></div>
-            <div class="widget-text">
-              <p>Experience</p>
-              <p>3+ Years</p>
-            </div>
-          </div>
-
-          <!-- Floating Widget 2 -->
-          <div class="floating-widget widget-2">
-            <div class="widget-icon"><i data-lucide="check-circle-2"></i></div>
-            <div class="widget-text">
-              <p>Projects Done</p>
-              <p>50+ Apps</p>
-            </div>
-          </div>
+      <div class="hero-visual">
+        <div class="hero-portrait">
+          <span class="portrait-accent" aria-hidden="true"></span>
+          <figure class="portrait-frame">
+            <img src="assets/ukasha_profile.webp" alt="Ukasha Khan, software developer" width="1024" height="1024">
+          </figure>
+          <p class="portrait-caption">
+            <span>Ukasha Khan</span>
+            <span>Software Developer</span>
+          </p>
         </div>
+        <p class="hero-note" aria-hidden="true">Full-Stack · Web · Mobile</p>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       ABOUT SECTION
-       ========================================================================== */ -->
   <section id="about">
-    <div class="section-header reveal-up">
-      <span class="section-tag">About Me</span>
-      <h2 class="section-title">Crafting Clean Code & Robust Architectures</h2>
-    </div>
+    <div class="about-layout">
+      <aside class="about-aside reveal-up">
+        <span class="section-index">01</span>
+        <span class="section-tag">About</span>
+      </aside>
 
-    <div class="about-grid">
-      <div class="about-text reveal-left">
-        <p>
-          With over 3 years of hands-on experience, I specialize in developing high-performance, secure, and
-          maintainable web applications using PHP Laravel and Next.js. I thrive in transforming complex business
-          challenges into simple, elegant digital systems.
-        </p>
-        <p>
-          My focus is always on clean code conventions, scalability, responsive design, and solid authorization
-          structures. Whether design concepts call for heavy SQL database normalization or sleek frontend modular
-          states, I bridge the gap with architectural excellence.
-        </p>
-        <a href="#contact" class="btn-primary">Get in Touch <i data-lucide="message-square"></i></a>
-      </div>
+      <div class="about-body">
+        <h2 class="about-title reveal-up">A developer for the <span class="about-title-accent">whole product</span>.</h2>
 
-      <div class="about-stats reveal-right">
-        <div class="glass-card stat-card">
-          <div class="stat-number" data-target="3" data-type="int">0</div>
-          <div class="stat-label">Years of Experience</div>
+        <p class="about-lead reveal-up">
+          I am Ukasha Khan, a software developer with 3+ years of professional experience. I build responsive web
+          applications, scalable backend systems, REST APIs, and cross-platform mobile applications using modern
+          technologies.
+        </p>
+
+        <p class="reveal-up">
+          I work across the full stack: Next.js and React interfaces, Laravel and Node.js APIs, MySQL and PostgreSQL
+          data models, and Flutter apps for Android. I am currently a Full-Stack Developer at Solutionsgram (Pvt. Ltd.).
+        </p>
+
+        <div class="about-interests reveal-up">
+          <span class="about-label">Interests</span>
+          <p>Clean architecture · API design · Interface detail · Performance</p>
         </div>
-        <div class="glass-card stat-card">
-          <div class="stat-number" data-target="50" data-type="int">0</div>
-          <div class="stat-label">Projects Completed</div>
+
+        <dl class="about-facts reveal-up">
+          <div class="fact">
+            <dt>Years</dt>
+            <dd><span class="fact-number" data-count="3">3</span><span class="fact-plus">+</span> <span class="fact-note">Professional Experience</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Companies</dt>
+            <dd><span class="fact-number" data-count="2">2</span> <span class="fact-note">Professional Companies</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Based in</dt>
+            <dd><span class="fact-city">Karachi</span> <span class="fact-note">Pakistan</span></dd>
+          </div>
+        </dl>
+
+        <div class="about-roles reveal-up">
+          <span class="about-label">Experience</span>
+          <ol>
+            <li>
+              <span class="role-years">August 2026 – Present</span>
+              <span class="role-title">Full-Stack Developer</span>
+              <span class="role-company">Solutionsgram (Pvt. Ltd.)</span>
+              <span class="role-current">Current</span>
+            </li>
+            <li>
+              <span class="role-years">July 2023 – July 2026</span>
+              <span class="role-title">PHP Laravel Developer</span>
+              <span class="role-company">Techhize Software Solution &amp; Consultancy</span>
+            </li>
+          </ol>
         </div>
-        <div class="glass-card stat-card">
-          <div class="stat-number" data-target="20" data-type="int">0</div>
-          <div class="stat-label">Happy Clients</div>
-        </div>
-        <div class="glass-card stat-card">
-          <div class="stat-number" data-target="99" data-type="int">0</div>
-          <div class="stat-label">Client Satisfaction %</div>
-        </div>
+
+        <a href="#contact" class="text-link">Get in touch <span aria-hidden="true">&#8594;</span></a>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       EXPERIENCE SECTION
-       ========================================================================== */ -->
-  <section id="experience">
-    <div class="section-header reveal-up">
-      <span class="section-tag">My Timeline</span>
-      <h2 class="section-title">Professional Experience</h2>
-    </div>
-
-    <div class="timeline">
-      <!-- Experience 1 -->
-      <div class="timeline-item left reveal-left">
-        <div class="timeline-dot"></div>
-        <div class="glass-card timeline-card">
-          <span class="timeline-date">July 2023 – July 2026</span>
-          <h3 class="timeline-position">PHP Laravel Developer</h3>
-          <p class="timeline-company">Techhize Software Solution & Consultancy</p>
-          <div class="timeline-desc">
-            Responsibilities include:
-            <ul>
-              <li>Developing high-performance MVC web applications using Laravel.</li>
-              <li>Implementing robust RESTful APIs for Next.js applications and WordPress platforms.</li>
-              <li>Building secure user authentication & authorization protocols.</li>
-              <li>Integrating standard payment gateways (Stripe, PayPal, Local channels).</li>
-              <li>Designing optimized MySQL databases and running caching via Redis.</li>
-              <li>Maintaining source code version control systems with Git and GitHub.</li>
-            </ul>
-          </div>
-          <div class="timeline-tags">
-            <span class="timeline-tag">Laravel</span>
-            <span class="timeline-tag">Next.js</span>
-            <span class="timeline-tag">MySQL</span>
-            <span class="timeline-tag">Redis</span>
-            <span class="timeline-tag">APIs</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       SKILLS SECTION
-       ========================================================================== */ -->
   <section id="skills">
     <div class="section-header reveal-up">
       <span class="section-tag">Skillset</span>
       <h2 class="section-title">Technical Expertise</h2>
     </div>
 
-    <div class="skills-container">
-      <!-- Category 1 -->
-      <div class="glass-card skill-card reveal-up">
-        <div class="skill-header">
-          <h3 class="skill-name">Programming</h3>
-          <div class="skill-icon-wrap"><i data-lucide="code-2"></i></div>
-        </div>
-        <div class="skill-list">
-          <div class="skill-item">
-            <div class="skill-label"><span>PHP</span><span>92%</span></div>
-            <div class="skill-bar-container">
-              <div class="skill-bar-fill" data-percent="92%"></div>
-            </div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span>JavaScript</span><span>88%</span></div>
-            <div class="skill-bar-container">
-              <div class="skill-bar-fill" data-percent="88%"></div>
-            </div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span>HTML5</span><span>95%</span></div>
-            <div class="skill-bar-container">
-              <div class="skill-bar-fill" data-percent="95%"></div>
-            </div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span>CSS3</span><span>90%</span></div>
-            <div class="skill-bar-container">
-              <div class="skill-bar-fill" data-percent="90%"></div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="skills-index">
+      <article class="skill-group reveal-up">
+        <span class="skill-num">01</span>
+        <h3 class="skill-cat">Frontend</h3>
+        <p class="skill-items">HTML5 · CSS3 · JavaScript · TypeScript · React.js · Next.js · Bootstrap · Tailwind CSS · Sass · jQuery · AJAX</p>
+      </article>
 
-      <!-- Category 2 -->
-      <div class="glass-card skill-card reveal-up">
-        <div class="skill-header">
-          <h3 class="skill-name">Frameworks</h3>
-          <div class="skill-icon-wrap"><i data-lucide="layers"></i></div>
-        </div>
-        <div class="skill-list">
-          <div class="skill-item">
-            <div class="skill-label"><span>Laravel</span><span>94%</span></div>
-            <div class="skill-bar-container">
-              <div class="skill-bar-fill" data-percent="94%"></div>
-            </div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span>Next.js</span><span>85%</span></div>
-            <div class="skill-bar-container">
-              <div class="skill-bar-fill" data-percent="85%"></div>
-            </div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span>Tailwind CSS</span><span>90%</span></div>
-            <div class="skill-bar-container">
-              <div class="skill-bar-fill" data-percent="90%"></div>
-            </div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span>WordPress</span><span>80%</span></div>
-            <div class="skill-bar-container">
-              <div class="skill-bar-fill" data-percent="80%"></div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <article class="skill-group reveal-up">
+        <span class="skill-num">02</span>
+        <h3 class="skill-cat">Backend</h3>
+        <p class="skill-items">PHP · Laravel · Node.js · Express.js · Python · Django · REST APIs</p>
+      </article>
 
-      <!-- Category 3 -->
-      <div class="glass-card skill-card reveal-up">
-        <div class="skill-header">
-          <h3 class="skill-name">Tools & Database</h3>
-          <div class="skill-icon-wrap"><i data-lucide="database"></i></div>
-        </div>
-        <div class="skill-list">
-          <div class="skill-item">
-            <div class="skill-label"><span>MySQL</span><span>90%</span></div>
-            <div class="skill-bar-container">
-              <div class="skill-bar-fill" data-percent="90%"></div>
-            </div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span>Git & GitHub</span><span>92%</span></div>
-            <div class="skill-bar-container">
-              <div class="skill-bar-fill" data-percent="92%"></div>
-            </div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span>Composer</span><span>90%</span></div>
-            <div class="skill-bar-container">
-              <div class="skill-bar-fill" data-percent="90%"></div>
-            </div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span>XAMPP / VS Code</span><span>95%</span></div>
-            <div class="skill-bar-container">
-              <div class="skill-bar-fill" data-percent="95%"></div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <article class="skill-group reveal-up">
+        <span class="skill-num">03</span>
+        <h3 class="skill-cat">Mobile Development</h3>
+        <p class="skill-items">Flutter · Dart · Android Studio · Java · Firebase</p>
+      </article>
 
-      <!-- Category 4 -->
-      <div class="glass-card skill-card reveal-up">
-        <div class="skill-header">
-          <h3 class="skill-name">Core Skills</h3>
-          <div class="skill-icon-wrap"><i data-lucide="cpu"></i></div>
-        </div>
-        <div class="skill-list">
-          <div class="skill-item">
-            <div class="skill-label"><span>REST APIs</span><span>94%</span></div>
-            <div class="skill-bar-container">
-              <div class="skill-bar-fill" data-percent="94%"></div>
-            </div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span>MVC Architecture</span><span>95%</span></div>
-            <div class="skill-bar-container">
-              <div class="skill-bar-fill" data-percent="95%"></div>
-            </div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span>Auth & Security</span><span>92%</span></div>
-            <div class="skill-bar-container">
-              <div class="skill-bar-fill" data-percent="92%"></div>
-            </div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span>Performance Optimization</span><span>88%</span></div>
-            <div class="skill-bar-container">
-              <div class="skill-bar-fill" data-percent="88%"></div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <article class="skill-group reveal-up">
+        <span class="skill-num">04</span>
+        <h3 class="skill-cat">Databases</h3>
+        <p class="skill-items">MySQL · MongoDB · PostgreSQL · SQLite · Firebase</p>
+      </article>
+
+      <article class="skill-group reveal-up">
+        <span class="skill-num">05</span>
+        <h3 class="skill-cat">Development Tools</h3>
+        <p class="skill-items">Git · GitHub · VS Code · Postman · npm · Composer · cPanel · Vercel · XAMPP</p>
+      </article>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       PROJECTS SECTION (WITH INTERACTIVE FILTER)
-       ========================================================================== */ -->
-  <section id="projects">
-    <div class="section-header reveal-up">
-      <span class="section-tag">Portfolio</span>
-      <h2 class="section-title">Featured Creations</h2>
-    </div>
-
-    <div class="filter-tabs reveal-up">
-      <button class="filter-tab active" data-filter="all">All Projects</button>
-      <button class="filter-tab" data-filter="laravel">Laravel</button>
-      <button class="filter-tab" data-filter="nextjs">Next.js</button>
-      <button class="filter-tab" data-filter="wordpress">WordPress</button>
-    </div>
-
-    <div class="projects-grid">
-      <!-- Project 1 -->
-      <div class="glass-card project-card reveal-up" data-category="laravel">
-        <div class="project-img-wrapper">
-          <span class="project-overlay-badge">Laravel</span>
-          <img src="assets/p_ecommerce.png" alt="E-Commerce Platform">
-        </div>
-        <div class="project-details-wrap">
-          <h3 class="project-name">E-Commerce Platform</h3>
-          <p class="project-desc">A premium online marketplace featuring real-time product catalogs, Stripe billing
-            systems, coupon management, and multi-tier checkout streams.</p>
-          <div class="project-tags">
-            <span class="project-tag">Laravel</span>
-            <span class="project-tag">Stripe</span>
-            <span class="project-tag">MySQL</span>
-            <span class="project-tag">Bootstrap</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/Ukashakhan" target="_blank" class="btn-secondary"><i data-lucide="github"></i>
-              Code</a>
-            <a href="https://ukashakhan7198.github.io/Ukashakhan-protfolioWebsite" target="_blank"
-              class="btn-primary">Demo <i data-lucide="external-link"></i></a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project 2 -->
-      <div class="glass-card project-card reveal-up" data-category="laravel">
-        <div class="project-img-wrapper">
-          <span class="project-overlay-badge">Laravel</span>
-          <img src="assets/p_school.png" alt="School Management System">
-        </div>
-        <div class="project-details-wrap">
-          <h3 class="project-name">School Management System</h3>
-          <p class="project-desc">Complete administrative platform managing student profiles, grade sheets, attendance
-            tracking, secure portals, and email alert sequences.</p>
-          <div class="project-tags">
-            <span class="project-tag">Laravel</span>
-            <span class="project-tag">Alpine.js</span>
-            <span class="project-tag">Tailwind CSS</span>
-            <span class="project-tag">MySQL</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/Ukashakhan" target="_blank" class="btn-secondary"><i data-lucide="github"></i>
-              Code</a>
-            <a href="https://ukashakhan7198.github.io/Ukashakhan-protfolioWebsite" target="_blank"
-              class="btn-primary">Demo <i data-lucide="external-link"></i></a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project 3 -->
-      <div class="glass-card project-card reveal-up" data-category="wordpress">
-        <div class="project-img-wrapper">
-          <span class="project-overlay-badge">WordPress</span>
-          <img src="assets/p_business.png" alt="Business Website">
-        </div>
-        <div class="project-details-wrap">
-          <h3 class="project-name">Business Website</h3>
-          <p class="project-desc">An elegant corporate consultant site offering page animations, interactive contact
-            systems, service guides, and professional company branding.</p>
-          <div class="project-tags">
-            <span class="project-tag">WordPress</span>
-            <span class="project-tag">Elementor Pro</span>
-            <span class="project-tag">PHP</span>
-            <span class="project-tag">CSS3</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/Ukashakhan" target="_blank" class="btn-secondary"><i data-lucide="github"></i>
-              Details</a>
-            <a href="https://ukashakhan7198.github.io/Ukashakhan-protfolioWebsite" target="_blank"
-              class="btn-primary">Demo <i data-lucide="external-link"></i></a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project 4 -->
-      <div class="glass-card project-card reveal-up" data-category="nextjs">
-        <div class="project-img-wrapper">
-          <span class="project-overlay-badge">Next.js</span>
-          <img src="assets/p_dashboard.png" alt="Admin Dashboard">
-        </div>
-        <div class="project-details-wrap">
-          <h3 class="project-name">Admin Dashboard</h3>
-          <p class="project-desc">A premium SaaS controller displaying live charting, user roles, security audits,
-            database status metrics, and custom filter configurations.</p>
-          <div class="project-tags">
-            <span class="project-tag">Next.js</span>
-            <span class="project-tag">React</span>
-            <span class="project-tag">Chart.js</span>
-            <span class="project-tag">Tailwind</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/Ukashakhan" target="_blank" class="btn-secondary"><i data-lucide="github"></i>
-              Code</a>
-            <a href="https://ukashakhan7198.github.io/Ukashakhan-protfolioWebsite" target="_blank"
-              class="btn-primary">Demo <i data-lucide="external-link"></i></a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project 5 -->
-      <div class="glass-card project-card reveal-up" data-category="nextjs">
-        <div class="project-img-wrapper">
-          <span class="project-overlay-badge">Next.js</span>
-          <img src="assets/p_portfolio.png" alt="Portfolio Website">
-        </div>
-        <div class="project-details-wrap">
-          <h3 class="project-name">Portfolio Website</h3>
-          <p class="project-desc">Premium interactive portfolio displaying project catalogs, custom cursor glowing
-            trails, glassmorphic layout assets, and smooth page reveals.</p>
-          <div class="project-tags">
-            <span class="project-tag">Next.js</span>
-            <span class="project-tag">React</span>
-            <span class="project-tag">CSS3</span>
-            <span class="project-tag">GSAP</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/Ukashakhan" target="_blank" class="btn-secondary"><i data-lucide="github"></i>
-              Code</a>
-            <a href="https://ukashakhan7198.github.io/Ukashakhan-protfolioWebsite" target="_blank"
-              class="btn-primary">Demo <i data-lucide="external-link"></i></a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project 6 -->
-      <div class="glass-card project-card reveal-up" data-category="laravel">
-        <div class="project-img-wrapper">
-          <span class="project-overlay-badge">Laravel</span>
-          <img src="assets/p_property.png" alt="Property Management System">
-        </div>
-        <div class="project-details-wrap">
-          <h3 class="project-name">Property Management System</h3>
-          <p class="project-desc">A CRM for real estate agents detailing listings database, client lead records,
-            schedule meetings calendar, and tenant agreements generator.</p>
-          <div class="project-tags">
-            <span class="project-tag">Laravel</span>
-            <span class="project-tag">PHP</span>
-            <span class="project-tag">MySQL</span>
-            <span class="project-tag">Tailwind</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/Ukashakhan" target="_blank" class="btn-secondary"><i data-lucide="github"></i>
-              Code</a>
-            <a href="https://ukashakhan7198.github.io/Ukashakhan-protfolioWebsite" target="_blank"
-              class="btn-primary">Demo <i data-lucide="external-link"></i></a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project 7 -->
-      <div class="glass-card project-card reveal-up" data-category="nextjs">
-        <div class="project-img-wrapper">
-          <span class="project-overlay-badge">Next.js</span>
-          <img src="assets/p_restaurant.png" alt="Restaurant Website">
-        </div>
-        <div class="project-details-wrap">
-          <h3 class="project-name">Restaurant Website</h3>
-          <p class="project-desc">A fast gourmet ordering platform displaying beautiful culinary images, cart modifiers,
-            order tracking updates, and card transaction tools.</p>
-          <div class="project-tags">
-            <span class="project-tag">Next.js</span>
-            <span class="project-tag">Tailwind CSS</span>
-            <span class="project-tag">Stripe</span>
-            <span class="project-tag">Node.js</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/Ukashakhan" target="_blank" class="btn-secondary"><i data-lucide="github"></i>
-              Code</a>
-            <a href="https://ukashakhan7198.github.io/Ukashakhan-protfolioWebsite" target="_blank"
-              class="btn-primary">Demo <i data-lucide="external-link"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       SERVICES SECTION
-       ========================================================================== */ -->
   <section id="services">
     <div class="section-header reveal-up">
       <span class="section-tag">My Offerings</span>
       <h2 class="section-title">Premium Web Services</h2>
     </div>
 
-    <div class="services-grid">
-      <!-- Service 1 -->
-      <div class="glass-card service-card reveal-up">
-        <div class="service-icon"><i data-lucide="code"></i></div>
-        <h3 class="service-title">Laravel Web Development</h3>
-        <p class="service-desc">Clean, secure, and robust MVC applications optimized for scalability and modular
-          maintainability.</p>
-      </div>
-      <!-- Service 2 -->
-      <div class="glass-card service-card reveal-up">
-        <div class="service-icon"><i data-lucide="layers"></i></div>
-        <h3 class="service-title">Custom Web Applications</h3>
-        <p class="service-desc">Bespoke software solutions built exactly around your company's operational requirements
-          and logic.</p>
-      </div>
-      <!-- Service 3 -->
-      <div class="glass-card service-card reveal-up">
-        <div class="service-icon"><i data-lucide="cpu"></i></div>
-        <h3 class="service-title">REST API Development</h3>
-        <p class="service-desc">Lightweight, highly documentable APIs with bulletproof OAuth/JWT authentication
-          structures.</p>
-      </div>
-      <!-- Service 4 -->
-      <div class="glass-card service-card reveal-up">
-        <div class="service-icon"><i data-lucide="layout-dashboard"></i></div>
-        <h3 class="service-title">Admin Dashboard Development</h3>
-        <p class="service-desc">Clean backoffice panels complete with custom charting, user role security, and CSV
-          reports exporters.</p>
-      </div>
-      <!-- Service 5 -->
-      <div class="glass-card service-card reveal-up">
-        <div class="service-icon"><i data-lucide="wrench"></i></div>
-        <h3 class="service-title">Website Maintenance</h3>
-        <p class="service-desc">Regular security audits, dependencies updating, and backup installations to keep web
-          services active.</p>
-      </div>
-      <!-- Service 6 -->
-      <div class="glass-card service-card reveal-up">
-        <div class="service-icon"><i data-lucide="monitor"></i></div>
-        <h3 class="service-title">Next.js Frontend Development</h3>
-        <p class="service-desc">Lightning-fast React web portals offering SEO advantages, Server-Side Rendering (SSR),
-          and fluid motion.</p>
-      </div>
-      <!-- Service 7 -->
-      <div class="glass-card service-card reveal-up">
-        <div class="service-icon"><i data-lucide="globe"></i></div>
-        <h3 class="service-title">WordPress Development</h3>
-        <p class="service-desc">Stunning CMS pages customized with Elementor, specialized hooks, custom page templates,
-          and speed boosts.</p>
-      </div>
-      <!-- Service 8 -->
-      <div class="glass-card service-card reveal-up">
-        <div class="service-icon"><i data-lucide="smartphone"></i></div>
-        <h3 class="service-title">Responsive Website Design</h3>
-        <p class="service-desc">Pixel-perfect fluid layouts adjusting perfectly across smartphones, tablets, laptops,
-          and large screens.</p>
-      </div>
-      <!-- Service 9 -->
-      <div class="glass-card service-card reveal-up">
-        <div class="service-icon"><i data-lucide="database"></i></div>
-        <h3 class="service-title">Database Design</h3>
-        <p class="service-desc">Relational database architectures configured for normalized storage, indexing, and
-          minimal query delays.</p>
-      </div>
-      <!-- Service 10 -->
-      <div class="glass-card service-card reveal-up">
-        <div class="service-icon"><i data-lucide="bug"></i></div>
-        <h3 class="service-title">Bug Fixing & Optimization</h3>
-        <p class="service-desc">In-depth system profiling, locating bottlenecks, solving script bugs, and executing
-          caching algorithms.</p>
-      </div>
+    <div class="services-list">
+      <article class="service-row reveal-up">
+        <span class="service-index">01</span>
+        <h3 class="service-name">Laravel Web Development</h3>
+        <p class="service-copy">Clean, secure, and robust MVC applications optimized for scalability and modular maintainability.</p>
+        <span class="service-arrow" aria-hidden="true">&#8599;</span>
+      </article>
+
+      <article class="service-row reveal-up">
+        <span class="service-index">02</span>
+        <h3 class="service-name">Custom Web Applications</h3>
+        <p class="service-copy">Bespoke software solutions built exactly around your company's operational requirements and logic.</p>
+        <span class="service-arrow" aria-hidden="true">&#8599;</span>
+      </article>
+
+      <article class="service-row reveal-up">
+        <span class="service-index">03</span>
+        <h3 class="service-name">REST API Development</h3>
+        <p class="service-copy">Lightweight, highly documentable APIs with bulletproof OAuth/JWT authentication structures.</p>
+        <span class="service-arrow" aria-hidden="true">&#8599;</span>
+      </article>
+
+      <article class="service-row reveal-up">
+        <span class="service-index">04</span>
+        <h3 class="service-name">Admin Dashboard Development</h3>
+        <p class="service-copy">Clean backoffice panels complete with custom charting, user role security, and CSV report exporters.</p>
+        <span class="service-arrow" aria-hidden="true">&#8599;</span>
+      </article>
+
+      <article class="service-row reveal-up">
+        <span class="service-index">05</span>
+        <h3 class="service-name">Website Maintenance</h3>
+        <p class="service-copy">Regular security audits, dependency updates, and backup installs to keep web services active.</p>
+        <span class="service-arrow" aria-hidden="true">&#8599;</span>
+      </article>
+
+      <article class="service-row reveal-up">
+        <span class="service-index">06</span>
+        <h3 class="service-name">Next.js Frontend Development</h3>
+        <p class="service-copy">Lightning-fast React web portals offering SEO advantages, server-side rendering, and fluid motion.</p>
+        <span class="service-arrow" aria-hidden="true">&#8599;</span>
+      </article>
+
+      <article class="service-row reveal-up">
+        <span class="service-index">07</span>
+        <h3 class="service-name">WordPress Development</h3>
+        <p class="service-copy">Stunning CMS pages customized with Elementor, specialized hooks, custom templates, and speed boosts.</p>
+        <span class="service-arrow" aria-hidden="true">&#8599;</span>
+      </article>
+
+      <article class="service-row reveal-up">
+        <span class="service-index">08</span>
+        <h3 class="service-name">Responsive Website Design</h3>
+        <p class="service-copy">Pixel-perfect fluid layouts adjusting perfectly across phones, tablets, laptops, and large screens.</p>
+        <span class="service-arrow" aria-hidden="true">&#8599;</span>
+      </article>
+
+      <article class="service-row reveal-up">
+        <span class="service-index">09</span>
+        <h3 class="service-name">Database Design</h3>
+        <p class="service-copy">Relational database architectures configured for normalized storage, indexing, and minimal query delays.</p>
+        <span class="service-arrow" aria-hidden="true">&#8599;</span>
+      </article>
+
+      <article class="service-row reveal-up">
+        <span class="service-index">10</span>
+        <h3 class="service-name">Bug Fixing &amp; Optimization</h3>
+        <p class="service-copy">In-depth system profiling, locating bottlenecks, solving script bugs, and executing caching algorithms.</p>
+        <span class="service-arrow" aria-hidden="true">&#8599;</span>
+      </article>
+
+      <article class="service-row reveal-up">
+        <span class="service-index">11</span>
+        <h3 class="service-name">Flutter Mobile App Development</h3>
+        <p class="service-copy">Cross-platform mobile apps for Android and iOS, built with Flutter and Dart, with Firebase for data and authentication.</p>
+        <span class="service-arrow" aria-hidden="true">&#8599;</span>
+      </article>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       WHY HIRE ME SECTION
-       ========================================================================== */ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Laravel</span><span>Next.js</span><span>React</span><span>Flutter</span><span>Node.js</span><span>MySQL</span><span>REST APIs</span>
+      <span>Laravel</span><span>Next.js</span><span>React</span><span>Flutter</span><span>Node.js</span><span>MySQL</span><span>REST APIs</span>
+    </div>
+  </div>
+
+  <section id="experience">
+    <div class="section-header reveal-up">
+      <span class="section-tag">My Timeline</span>
+      <h2 class="section-title">Professional Experience</h2>
+    </div>
+
+    <div class="exp-timeline">
+      <span class="exp-line" aria-hidden="true"></span>
+
+      <article class="exp-item exp-current reveal-up">
+        <span class="exp-year">2026</span>
+        <div class="exp-body">
+          <span class="exp-status">Current position</span>
+          <h3 class="exp-role">Full-Stack Developer</h3>
+          <p class="exp-company">Solutionsgram (Pvt. Ltd.)</p>
+          <p class="exp-date">August 2026 – Present</p>
+          <p class="exp-note">Currently working.</p>
+        </div>
+      </article>
+
+      <article class="exp-item reveal-up">
+        <span class="exp-year">2023 — 2026</span>
+        <div class="exp-body">
+          <h3 class="exp-role">PHP Laravel Developer</h3>
+          <p class="exp-company">Techhize Software Solution &amp; Consultancy</p>
+          <p class="exp-date">July 2023 – July 2026</p>
+          <ul class="exp-duties">
+            <li>Developing high-performance MVC web applications using Laravel.</li>
+            <li>Implementing robust RESTful APIs for Next.js applications and WordPress platforms.</li>
+            <li>Building secure user authentication and authorization protocols.</li>
+            <li>Integrating standard payment gateways (Stripe, PayPal, local channels).</li>
+            <li>Designing optimized MySQL databases and running caching via Redis.</li>
+            <li>Maintaining source code version control with Git and GitHub.</li>
+          </ul>
+          <ul class="exp-tags">
+            <li>Laravel</li><li>Next.js</li><li>MySQL</li><li>Redis</li><li>APIs</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-header reveal-up">
+      <span class="section-tag">Portfolio</span>
+      <h2 class="section-title">Featured Creations</h2>
+    </div>
+
+
+    <div class="projects-list">
+      <article class="project-row reveal-up" data-category="live">
+        <div class="project-media">
+          <img src="assets/p_leathertown.webp" alt="Leather Town website homepage" width="1600" height="1000" loading="lazy">
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-index">01</span>
+            <span class="project-cat">Live site</span>
+          </div>
+          <h3 class="project-name">Leather Town</h3>
+          <p class="project-desc">Live store for a leather goods brand, with collections, product listings and a shopping bag.</p>
+          <ul class="project-tags">
+            <li>Collections</li>
+            <li>Products</li>
+            <li>Cart</li>
+          </ul>
+          <a class="project-link" href="https://leathertown.pk/" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">&#8594;</span></a>
+        </div>
+      </article>
+
+      <article class="project-row reveal-up" data-category="live">
+        <div class="project-media">
+          <img src="assets/p_zohbites.webp" alt="Zoh Bites bakery website homepage" width="1600" height="1000" loading="lazy">
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-index">02</span>
+            <span class="project-cat">Live site</span>
+          </div>
+          <h3 class="project-name">Zoh Bites</h3>
+          <p class="project-desc">Live bakery store with a menu, custom gift boxes, product pages and a cart.</p>
+          <ul class="project-tags">
+            <li>Menu</li>
+            <li>Custom Boxes</li>
+            <li>Cart</li>
+          </ul>
+          <a class="project-link" href="https://zohbites.com/" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">&#8594;</span></a>
+        </div>
+      </article>
+
+      <article class="project-row reveal-up" data-category="live">
+        <div class="project-media">
+          <img src="assets/p_momentumqr.webp" alt="Momentum QR payment site homepage" width="1600" height="1000" loading="lazy">
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-index">03</span>
+            <span class="project-cat">Live site</span>
+          </div>
+          <h3 class="project-name">Momentum QR</h3>
+          <p class="project-desc">Live product site for a restaurant QR payment service, with solution pages and a demo request.</p>
+          <ul class="project-tags">
+            <li>QR Payments</li>
+            <li>Solutions</li>
+            <li>Demo</li>
+          </ul>
+          <a class="project-link" href="https://momentumqr.com/" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">&#8594;</span></a>
+        </div>
+      </article>
+
+      <article class="project-row reveal-up" data-category="live">
+        <div class="project-media">
+          <img src="assets/p_momentumtech.webp" alt="Momentum Tech website homepage" width="1600" height="1000" loading="lazy">
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-index">04</span>
+            <span class="project-cat">Live site</span>
+          </div>
+          <h3 class="project-name">Momentum Tech &amp; Consultancy</h3>
+          <p class="project-desc">Live corporate site for IT services, Odoo ERP and cloud solutions.</p>
+          <ul class="project-tags">
+            <li>IT Services</li>
+            <li>Odoo ERP</li>
+            <li>Cloud</li>
+          </ul>
+          <a class="project-link" href="https://momentumtech.ae/" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">&#8594;</span></a>
+        </div>
+      </article>
+
+      <article class="project-row reveal-up" data-category="live">
+        <div class="project-media">
+          <img src="assets/p_linklounge.webp" alt="Link Lounge Cafe website homepage" width="1600" height="1000" loading="lazy">
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-index">05</span>
+            <span class="project-cat">Live site</span>
+          </div>
+          <h3 class="project-name">Link Lounge Café</h3>
+          <p class="project-desc">Live café site with the menu, shop, story and location details.</p>
+          <ul class="project-tags">
+            <li>Menu</li>
+            <li>Shop</li>
+            <li>Location</li>
+          </ul>
+                    <a class="project-link" href="https://linkloungecafe.com/" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">&#8594;</span></a>
+        </div>
+      </article>
+
+      <article class="project-row reveal-up" data-category="live">
+        <div class="project-media">
+          <img src="assets/p_yahya.webp" alt="Yahya Electronics ERP dashboard" width="1600" height="1000" loading="lazy">
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-index">06</span>
+            <span class="project-cat">Live site</span>
+          </div>
+          <h3 class="project-name">Yahya Electronics</h3>
+          <p class="project-desc">Live ERP dashboard for an electronics retailer: inventory, sales and POS invoicing, purchase orders and multi-branch reports.</p>
+          <ul class="project-tags">
+            <li>ERP</li>
+            <li>Inventory</li>
+            <li>POS Invoicing</li>
+            <li>Reporting</li>
+          </ul>
+          <a class="project-link" href="https://yahyaelectronics.cloud/" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">&#8594;</span></a>
+        </div>
+      </article>
+
+      <article class="project-row reveal-up" data-category="laravel">
+        <div class="project-media">
+          <img src="assets/p_ecommerce.webp" alt="Vibe e-commerce store homepage" width="1600" height="1000" loading="lazy">
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-index">07</span>
+            <span class="project-cat">Laravel</span>
+          </div>
+          <h3 class="project-name">E-Commerce Platform</h3>
+          <p class="project-desc">A premium online marketplace featuring real-time product catalogs, Stripe billing systems, coupon management, and multi-tier checkout streams.</p>
+          <ul class="project-tags">
+            <li>Laravel</li>
+            <li>Stripe</li>
+            <li>MySQL</li>
+            <li>Bootstrap</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project-row reveal-up" data-category="laravel">
+        <div class="project-media">
+          <img src="assets/p_school.webp" alt="Edushpere school management dashboard" width="1600" height="1000" loading="lazy">
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-index">08</span>
+            <span class="project-cat">Laravel</span>
+          </div>
+          <h3 class="project-name">School Management System</h3>
+          <p class="project-desc">Complete administrative platform managing student profiles, grade sheets, attendance tracking, secure portals, and email alert sequences.</p>
+          <ul class="project-tags">
+            <li>Laravel</li>
+            <li>Alpine.js</li>
+            <li>Tailwind CSS</li>
+            <li>MySQL</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section id="why-hire-me">
-    <div class="section-header reveal-up">
-      <span class="section-tag">My Values</span>
-      <h2 class="section-title">Why Hire Me</h2>
-    </div>
+    <div class="why-layout">
+      <aside class="why-intro reveal-up">
+        <span class="section-tag">My Values</span>
+        <h2 class="why-heading">Why<br><em>Hire Me</em></h2>
+      </aside>
 
-    <div class="why-grid">
-      <!-- Card 1 -->
-      <div class="glass-card why-card reveal-up">
-        <div class="why-header">
-          <div class="why-dot"></div>
-          <h3 class="why-title">3+ Years Experience</h3>
-        </div>
-        <p class="why-desc">Years of building corporate apps, solving database issues, and developing custom admin
-          controls.</p>
-      </div>
-      <!-- Card 2 -->
-      <div class="glass-card why-card reveal-up">
-        <div class="why-header">
-          <div class="why-dot"></div>
-          <h3 class="why-title">Clean Code</h3>
-        </div>
-        <p class="why-desc">Sticking strictly to PSR standards, component-based architectures, and self-documenting
-          methods.</p>
-      </div>
-      <!-- Card 3 -->
-      <div class="glass-card why-card reveal-up">
-        <div class="why-header">
-          <div class="why-dot"></div>
-          <h3 class="why-title">Fast Performance</h3>
-        </div>
-        <p class="why-desc">Executing Redis cache strategies, asset optimizations, and optimized database queries.</p>
-      </div>
-      <!-- Card 4 -->
-      <div class="glass-card why-card reveal-up">
-        <div class="why-header">
-          <div class="why-dot"></div>
-          <h3 class="why-title">Responsive Design</h3>
-        </div>
-        <p class="why-desc">Structuring layouts via Flexbox/CSS Grid to deliver responsive performance on every screens
-          size.</p>
-      </div>
-      <!-- Card 5 -->
-      <div class="glass-card why-card reveal-up">
-        <div class="why-header">
-          <div class="why-dot"></div>
-          <h3 class="why-title">Modern UI</h3>
-        </div>
-        <p class="why-desc">Leveraging sleek styling trends, dark themes, and glassmorphism elements matching global
-          standards.</p>
-      </div>
-      <!-- Card 6 -->
-      <div class="glass-card why-card reveal-up">
-        <div class="why-header">
-          <div class="why-dot"></div>
-          <h3 class="why-title">Secure Applications</h3>
-        </div>
-        <p class="why-desc">Guarding software systems against XSS, SQL-injection, and implementing thorough role
-          authorization schemes.</p>
-      </div>
-      <!-- Card 7 -->
-      <div class="glass-card why-card reveal-up">
-        <div class="why-header">
-          <div class="why-dot"></div>
-          <h3 class="why-title">REST APIs</h3>
-        </div>
-        <p class="why-desc">Providing stable API links that bridge frontend apps with servers under secure tokens.</p>
-      </div>
-      <!-- Card 8 -->
-      <div class="glass-card why-card reveal-up">
-        <div class="why-header">
-          <div class="why-dot"></div>
-          <h3 class="why-title">Reliable Support</h3>
-        </div>
-        <p class="why-desc">Assisting clients through smooth handovers, detailed manuals, and direct deployment
-          maintenance help.</p>
-      </div>
+      <ol class="why-list">
+        <li class="why-item reveal-up">
+          <span class="why-num">01</span>
+          <div>
+            <h3 class="why-title">3+ Years Experience</h3>
+            <p class="why-desc">Years of building corporate apps, solving database issues, and developing custom admin controls.</p>
+          </div>
+        </li>
+        <li class="why-item reveal-up">
+          <span class="why-num">02</span>
+          <div>
+            <h3 class="why-title">Clean Code</h3>
+            <p class="why-desc">Sticking strictly to PSR standards, component-based architectures, and self-documenting methods.</p>
+          </div>
+        </li>
+        <li class="why-item reveal-up">
+          <span class="why-num">03</span>
+          <div>
+            <h3 class="why-title">Fast Performance</h3>
+            <p class="why-desc">Executing Redis cache strategies, asset optimizations, and optimized database queries.</p>
+          </div>
+        </li>
+        <li class="why-item reveal-up">
+          <span class="why-num">04</span>
+          <div>
+            <h3 class="why-title">Responsive Design</h3>
+            <p class="why-desc">Structuring layouts via Flexbox and CSS Grid to deliver responsive performance on every screen size.</p>
+          </div>
+        </li>
+        <li class="why-item reveal-up">
+          <span class="why-num">05</span>
+          <div>
+            <h3 class="why-title">Modern UI</h3>
+            <p class="why-desc">Leveraging sleek styling trends, dark themes, and refined interface elements matching global standards.</p>
+          </div>
+        </li>
+        <li class="why-item reveal-up">
+          <span class="why-num">06</span>
+          <div>
+            <h3 class="why-title">Secure Applications</h3>
+            <p class="why-desc">Guarding software systems against XSS and SQL injection, with thorough role authorization schemes.</p>
+          </div>
+        </li>
+        <li class="why-item reveal-up">
+          <span class="why-num">07</span>
+          <div>
+            <h3 class="why-title">REST APIs</h3>
+            <p class="why-desc">Providing stable API links that bridge frontend apps with servers under secure tokens.</p>
+          </div>
+        </li>
+        <li class="why-item reveal-up">
+          <span class="why-num">08</span>
+          <div>
+            <h3 class="why-title">Reliable Support</h3>
+            <p class="why-desc">Assisting clients through smooth handovers, detailed manuals, and direct deployment maintenance help.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       TESTIMONIALS SECTION
-       ========================================================================== */ -->
-  <section id="testimonials">
-    <div class="section-header reveal-up">
-      <span class="section-tag">Testimonials</span>
-      <h2 class="section-title">What Clients Say</h2>
-    </div>
-
-    <div class="slider-container reveal-up">
-      <div class="slider-wrapper">
-        <!-- Slide 1 -->
-        <div class="slide">
-          <div class="glass-card testimonial-card">
-            <p class="testimonial-quote">
-              "Ukasha is an exceptionally talented developer. He refactored our legacy PHP application into Laravel,
-              improving performance by 40%."
-            </p>
-            <div class="testimonial-author">
-              <span class="author-name">John Doe</span>
-              <span class="author-role">CTO at TechCorp</span>
-            </div>
-          </div>
-        </div>
-        <!-- Slide 2 -->
-        <div class="slide">
-          <div class="glass-card testimonial-card">
-            <p class="testimonial-quote">
-              "His Next.js expertise combined with Laravel backends let us deploy our product ahead of schedule. Highly
-              recommended!"
-            </p>
-            <div class="testimonial-author">
-              <span class="author-name">Sarah Jenkins</span>
-              <span class="author-role">Product Manager at Innovate</span>
-            </div>
-          </div>
-        </div>
-        <!-- Slide 3 -->
-        <div class="slide">
-          <div class="glass-card testimonial-card">
-            <p class="testimonial-quote">
-              "The school system Ukasha built for us is highly secure and runs beautifully. Excellent communication
-              throughout."
-            </p>
-            <div class="testimonial-author">
-              <span class="author-name">Muhammad Ali</span>
-              <span class="author-role">Founder of EduLearn</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Navigation Arrows -->
-      <div class="slider-arrow arrow-prev"><i data-lucide="chevron-left"></i></div>
-      <div class="slider-arrow arrow-next"><i data-lucide="chevron-right"></i></div>
-
-      <!-- Navigation Dots -->
-      <div class="slider-nav">
-        <div class="slider-dot active" data-slide-index="0"></div>
-        <div class="slider-dot" data-slide-index="1"></div>
-        <div class="slider-dot" data-slide-index="2"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       CONTACT SECTION
-       ========================================================================== */ -->
   <section id="contact">
-    <div class="section-header reveal-up">
-      <span class="section-tag">Get in Touch</span>
-      <h2 class="section-title">Let's Build Something Together</h2>
-    </div>
-
     <div class="contact-layout">
-      <!-- Contact Form -->
-      <div class="glass-card contact-card-wrap reveal-left">
-        <form class="contact-form" id="portfolio-contact-form">
-          <div class="form-group">
-            <label for="form-name">Full Name</label>
-            <input type="text" id="form-name" placeholder="John Doe" required>
-          </div>
-          <div class="form-group">
-            <label for="form-email">Email Address</label>
-            <input type="email" id="form-email" placeholder="john@example.com" required>
-          </div>
-          <div class="form-group">
-            <label for="form-subject">Subject</label>
-            <input type="text" id="form-subject" placeholder="Project Inquiry" required>
-          </div>
-          <div class="form-group">
-            <label for="form-message">Message</label>
-            <textarea id="form-message" placeholder="Describe your project requirements here..." required></textarea>
-          </div>
+      <div class="contact-intro reveal-up">
+        <span class="section-tag">Get in Touch</span>
+        <h2 class="contact-title">Let's build<br><em>something together.</em></h2>
+        <svg class="contact-sig" viewBox="0 0 260 26" fill="none" aria-hidden="true" focusable="false">
+          <path class="contact-sig-path" d="M2 20C48 6 96 4 140 10c30 4 62 8 118-4" stroke="#B96548"
+            stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <p class="contact-note">Share a short brief, and I will reply by email.</p>
 
-          <div class="form-feedback" id="contact-form-feedback"></div>
-
-          <button type="submit" class="btn-primary">Send Message <i data-lucide="send"></i></button>
-        </form>
+        <dl class="contact-details">
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:ukashakhan7198@gmail.com">ukashakhan7198@gmail.com</a></dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd><a href="tel:+923173939493">+92 317 3939493</a></dd>
+          </div>
+          <div>
+            <dt>Location</dt>
+            <dd>Karachi, Sindh, Pakistan</dd>
+          </div>
+          <div>
+            <dt>Profile</dt>
+            <dd><a href="https://github.com/Ukashakhan" target="_blank" rel="noopener noreferrer">GitHub</a></dd>
+          </div>
+        </dl>
       </div>
 
-      <!-- Contact Info Cards -->
-      <div class="contact-info reveal-right">
-        <!-- Email -->
-        <div class="glass-card info-item">
-          <div class="info-icon"><i data-lucide="mail"></i></div>
-          <div class="info-details">
-            <p>Email Me</p>
-            <a href="mailto:ukashakhan7198@gmail.com">ukashakhan7198@gmail.com</a>
-          </div>
+      <form class="contact-form contact-form-panel reveal-up" id="portfolio-contact-form">
+        <div class="form-group">
+          <label for="form-name">Full Name</label>
+          <input type="text" id="form-name" placeholder="Your name" required>
         </div>
-        <!-- Phone -->
-        <div class="glass-card info-item">
-          <div class="info-icon"><i data-lucide="phone"></i></div>
-          <div class="info-details">
-            <p>Call / WhatsApp</p>
-            <a href="tel:+923173939493">+92 317 3939493</a>
-          </div>
+        <div class="form-group">
+          <label for="form-email">Email Address</label>
+          <input type="email" id="form-email" placeholder="you@example.com" required>
         </div>
-        <!-- Location -->
-        <div class="glass-card info-item">
-          <div class="info-icon"><i data-lucide="map-pin"></i></div>
-          <div class="info-details">
-            <p>Location</p>
-            <p>Karachi, Sindh, Pakistan</p>
-          </div>
+        <div class="form-group">
+          <label for="form-subject">Subject</label>
+          <input type="text" id="form-subject" placeholder="Project inquiry" required>
         </div>
-        <!-- Links -->
-        <div class="glass-card info-item">
-          <div class="info-icon"><i data-lucide="link"></i></div>
-          <div class="info-details">
-            <p>Other Profiles</p>
-            <a href="https://github.com/Ukashakhan" target="_blank" style="margin-right:15px;">GitHub</a>
-            <a href="https://www.linkedin.com" target="_blank">LinkedIn</a>
-          </div>
+        <div class="form-group">
+          <label for="form-message">Message</label>
+          <textarea id="form-message" placeholder="Describe your project requirements here..." required></textarea>
         </div>
-      </div>
+
+        <div class="form-feedback" id="contact-form-feedback" role="status" aria-live="polite"></div>
+
+        <button type="submit" class="btn-primary">Send Message <span aria-hidden="true">&#8594;</span></button>
+      </form>
     </div>
   </section>
 
   <!-- ==========================================================================
        FOOTER
        ========================================================================== */ -->
+  </main>
+
   <footer>
     <div class="footer-container">
       <a href="#home" class="footer-logo">UKASHA KHAN<span>.</span></a>
       <p class="footer-copy">&copy; 2026 Ukasha Khan. All rights reserved. Designed with precision.</p>
       <div class="footer-socials">
-        <a href="https://github.com/Ukashakhan" target="_blank" class="social-link" aria-label="GitHub"><i
-            data-lucide="github"></i></a>
-        <a href="https://www.linkedin.com" target="_blank" class="social-link" aria-label="LinkedIn"><i
-            data-lucide="linkedin"></i></a>
+        <a href="https://github.com/Ukashakhan" target="_blank" rel="noopener noreferrer" class="social-link"
+          aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.2c-3.34.73-4.04-1.4-4.04-1.4-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.62-2.81 5.64-5.49 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .5z" />
+          </svg></a>
         <a href="mailto:ukashakhan7198@gmail.com" class="social-link" aria-label="Email"><i data-lucide="mail"></i></a>
       </div>
     </div>
   </footer>
 
   <!-- Lucide Icons CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     // Initialize Lucide icons
@@ -939,6 +726,7 @@
 
   <!-- Main Script -->
   <script src="js/main.js"></script>
+  <script src="js/motion.js"></script>
 </body>
 
 </html>
